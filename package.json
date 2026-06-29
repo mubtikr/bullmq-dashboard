@@ -1,0 +1,27 @@
+{
+  "name": "bullmq-dashboard",
+  "version": "1.0.0",
+  "description": "A minimal BullMQ dashboard powered by Bull Board",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "add-job": "node src/producer.js",
+    "add-jobs:bulk": "node src/producer-bulk.js"
+  },
+  "dependencies": {
+    "@bull-board/api": "^5.22.0",
+    "@bull-board/express": "^5.22.0",
+    "bullmq": "^5.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "ioredis": "^5.11.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
