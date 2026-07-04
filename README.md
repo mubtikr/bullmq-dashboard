@@ -36,7 +36,7 @@ A minimal [BullMQ](https://docs.bullmq.io/) dashboard using [Bull Board](https:/
 | --- | --- | --- |
 | `REDIS_URL` | Redis connection URL | required |
 | `PORT` | HTTP port for the dashboard | `3001` |
-| `QUEUE_NAME` | BullMQ queue name to monitor | `example-queue` |
+| `QUEUE_NAME` | BullMQ queue name(s) to monitor, separated by commas | `example-queue` |
 | `BOARD_BASE_PATH` | URL path for the Bull Board UI | `/admin/queues` |
 
 Example `.env`:
@@ -44,7 +44,7 @@ Example `.env`:
 ```env
 REDIS_URL=redis://127.0.0.1:6379/0
 PORT=3001
-QUEUE_NAME=example-queue
+QUEUE_NAME=example-queue,another-queue
 BOARD_BASE_PATH=/admin/queues
 ```
 

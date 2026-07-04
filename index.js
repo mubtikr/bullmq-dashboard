@@ -1,18 +1,18 @@
 import express from 'express';
 import { Queue } from 'bullmq';
 import { createBullBoard } from '@bull-board/api';
-import { BullMQAdapter } from '@bull-board/api/bullMQAdapter';
+import { BullMQAdapter } from '@bull-board/api/bullMQAdapter.js';
 import { ExpressAdapter } from '@bull-board/express';
 import { connection } from './src/connection.js';
-import { BOARD_BASE_PATH, PORT, QUEUE_NAME } from './src/config.js';
+import { BOARD_BASE_PATH, PORT, QUEUE_NAMES } from './src/config.js';
 
-const exampleQueue = new Queue(QUEUE_NAME, { connection });
+const queues = QUEUE_NAMES.map((queueName) => new Queue(queueName, { connection }));
 
 const serverAdapter = new ExpressAdapter();
 serverAdapter.setBasePath(BOARD_BASE_PATH);
 
 createBullBoard({
-  queues: [new BullMQAdapter(exampleQueue)],
+  queues: queues.map((queue) => new BullMQAdapter(queue)),
   serverAdapter,
 });
 
